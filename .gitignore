@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.invite
+node_modules/
+.wrangler/
+.venv/
+__pycache__/
+*.log

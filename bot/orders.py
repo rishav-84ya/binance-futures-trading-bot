@@ -1,4 +1,3 @@
-from bot.client import client
 from bot.logging_config import logger
 
 
@@ -21,14 +20,15 @@ def place_order(symbol, side, order_type, quantity, price=None):
             params["price"] = price
             params["timeInForce"] = "GTC"
 
-        response = client.futures_create_order(**params)
+        from bot.client import get_client
+        response = get_client().futures_create_order(**params)
 
-        logger.info(f"Response => {response}")
+        logger.info("Testnet response received")
 
         return response
 
     except Exception as e:
 
-        logger.error(str(e))
+        logger.error("Testnet error %s", type(e).__name__)
 
         raise

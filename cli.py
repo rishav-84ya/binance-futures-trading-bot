@@ -1,3 +1,4 @@
+import math
 import argparse
 
 from bot.orders import place_order
@@ -24,6 +25,13 @@ def main():
         side = validate_side(args.side)
 
         order_type = validate_order_type(args.type)
+
+        if not math.isfinite(args.quantity) or args.quantity <= 0:
+            raise ValueError("Quantity must be positive and finite")
+        if args.price is not None and (not math.isfinite(args.price) or args.price <= 0):
+            raise ValueError("Price must be positive and finite")
+        if order_type == "MARKET" and args.price is not None:
+            raise ValueError("Omit --price for MARKET orders")
 
         if order_type == "LIMIT" and not args.price:
             raise ValueError(
@@ -60,6 +68,7 @@ def main():
     except Exception as e:
 
         print(f"\nERROR: {e}")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
